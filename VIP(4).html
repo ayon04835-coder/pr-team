@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PR Team Bypass Tool (Perfect Time Sync)</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            user-select: none;
+        }
+
+        #site-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ফ্লোটিং আইকন */
+        #floating-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ff0000, #800000);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+            cursor: pointer;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 10px;
+            border: 2px solid #ffffff;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+
+        /* ড্র্যাগেবল হ্যাক প্যানেল */
+        #hack-menu {
+            display: none;
+            position: fixed;
+            top: 30%;
+            left: 10%;
+            width: 260px;
+            background-color: rgba(10, 10, 10, 0.95);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 15px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+            z-index: 10000;
+            touch-action: none;
+        }
+
+        /* ড্র্যাগ করার হ্যান্ডেল */
+        .menu-header {
+            font-size: 14px;
+            color: #ff3333;
+            margin-bottom: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            cursor: move;
+            user-select: none;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .telegram-btn {
+            display: inline-block;
+            background-color: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 11px;
+            width: 80%;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 8px;
+            background-color: #1a1a1a;
+            border: 1px solid #ff0000;
+            color: #fff;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .action-btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 88%;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* রেজাল্ট বক্স */
+        #prediction-box {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            color: #888;
+            font-size: 18px;
+        }
+
+        #timer-display {
+            font-size: 15px;
+            color: #ffcc00;
+            font-weight: bold;
+            background: #222;
+            padding: 3px 8px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        /* ছিমছাম প্রেডিকশন টেক্সট */
+        .pred-text {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 8px 0;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ১. নিচে আপনার কালার ট্রেডিং সাইটের আসল লিংক বসাবেন -->
+    <iframe id="site-frame" src="https://dkwin9.com/#/register?invitationCode=543882134335"></iframe>
+
+    <!-- ফ্লোটিং আইকন -->
+    <div id="floating-icon" onclick="toggleMenu()">PR TEAM</div>
+
+    <!-- হ্যাক মেনু প্যানেল -->
+    <div id="hack-menu">
+        <span class="close-btn" onclick="toggleMenu()">×</span>
+        <div class="menu-header" id="drag-handle">☰ HOLD & DRAG ☰</div>
+        
+        <!-- ২. আপনার টেলিগ্রাম লিংক -->
+        <a href="https://t.me/R_S_BIG_COMMUNITY007" target="_blank" class="telegram-btn">JOIN TELEGRAM FOR KEY</a>
+        
+        <div id="auth-section">
+            <!-- ৩. পাসওয়ার্ড ১২৩৪ দেওয়া আছে -->
+            <input type="PRVIPMOD" id="hack-key" placeholder="Enter Access Key">
+            <button class="action-btn" onclick="activateHack()">ACTIVATE MENU</button>
+        </div>
+
+        <div id="prediction-box">
+            <!-- কালার বাদে শুধু সাইজ এবং নম্বর ডিসপ্লে -->
+            <div style="background-color: #000; padding: 10px; border-radius: 5px; border: 1px solid #333; text-align: left;">
+                <div class="pred-text">📏 Size: <span id="res-size" style="color: #00ffff;">Analyzing...</span></div>
+                <div class="pred-text">🔢 Number: <span id="res-num" style="color: #ffcc00;">Analyzing...</span></div>
+                
+                <div style="margin-top: 10px; border-top: 1px solid #222; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 11px; color: #888;">Next:</span>
+                    <div id="timer-display">00:30</div>
+                </div>
+            </div>
+            <p id="status-update-text" style="color: #00ff00; font-size: 11px; margin-top: 8px; text-align: center; font-weight: bold;">✔ SYSTEM ACTIVE</p>
+        </div>
+    </div>
+
+    <script>
+        let countdownTimer;
+        let lastLoggedPeriod = -1; // শেষ জেনারেট হওয়া রাউন্ড ট্র্যাক করার জন্য
+
+        function toggleMenu() {
+            let menu = document.getElementById('hack-menu');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function activateHack() {
+            let key = document.getElementById('hack-key').value;
+            if (key === "PRVIPMOD") {
+                document.getElementById('auth-section').style.display = "none";
+                document.getElementById('prediction-box').style.display = "block";
+                
+                startSystemSync();
+            } else {
+                alert("ভুল কি (Key)! দয়া করে টেলিগ্রাম চ্যানেল থেকে সঠিক কি সংগ্রহ করুন।");
+            }
+        }
+
+        // রিয়েল টাইম সিঙ্কিং ফাংশন
+        function startSystemSync() {
+            // প্রতি সেকেন্ডে সিস্টেমের বর্তমান সেকেন্ড পরীক্ষা করবে
+            countdownTimer = setInterval(() => {
+                let d = new Date();
+                let seconds = d.getSeconds();
+                
+                // ৩০ সেকেন্ডের উইঙ্গো গেমের জন্য কত সেকেন্ড বাকি আছে হিসাব করা
+                let remainingSeconds = 30 - (seconds % 30);
+                
+                // বর্তমান ৩০ সেকেন্ডের স্লট আইডি (রাউন্ড ট্র্যাকিং)
+                let currentSlot = Math.floor((d.getHours() * 3600 + d.getMinutes() * 60 + seconds) / 30);
+
+                // স্ক্রিনে বাকি সময় দেখানো
+                document.getElementById('timer-display').innerHTML = "00:" + String(remainingSeconds).padStart(2, '0');
+                
+                // ৫ সেকেন্ড বা তার কম থাকলে ওয়ার্নিং টেক্সট দেখানো
+                if (remainingSeconds <= 5) {
+                    document.getElementById('timer-display').style.color = "#ff3333";
+                    document.getElementById('status-update-text').style.color = "#ff3333";
+                    document.getElementById('status-update-text').innerHTML = "Bypassing next formula...";
+                } else {
+                    document.getElementById('timer-display').style.color = "#ffcc00";
+                    document.getElementById('status-update-text').style.color = "#00ff00";
+                    document.getElementById('status-update-text').innerHTML = "✔ SYSTEM ACTIVE";
+                }
+
+                // যখনই একটি নতুন ৩০ সেকেন্ডের চক্রে প্রবেশ করবে তখনই নতুন প্রেডিকশন আসবে
+                if (currentSlot !== lastLoggedPeriod) {
+                    lastLoggedPeriod = currentSlot;
+                    generateNewPrediction();
+                }
+            }, 1000);
+        }
+
+        function generateNewPrediction() {
+            let resSize = document.getElementById('res-size');
+            let resNum = document.getElementById('res-num');
+
+            resColor = {innerHTML: ""}; // কালার বাফার যদি কোথাও কল করা হয়ে থাকে
+            resSize.innerHTML = "Analyzing...";
+            resNum.innerHTML = "Analyzing...";
+
+            // দেড় সেকেন্ড পর নতুন রেজাল্ট সেট করবে (যাতে রিয়েল মনে হয়)
+            setTimeout(() => {
+                // ১. সাইজ প্রেডিকশন (Big / Small)
+                let sizes = ["BIG 📈", "SMALL 📉"];
+                let randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+                resSize.innerHTML = randomSize;
+                resSize.style.color = "#00ffff";
+
+                // ২. নম্বর প্রেডিকশন (০ থেকে ৯)
+                let randomNum;
+                if (randomSize.includes("BIG")) {
+                    let bigNums = [5, 6, 7, 8, 9];
+                    randomNum = bigNums[Math.floor(Math.random() * bigNums.length)];
+                } else {
+                    let smallNums = [0, 1, 2, 3, 4];
+                    randomNum = smallNums[Math.floor(Math.random() * smallNums.length)];
+                }
+                resNum.innerHTML = randomNum;
+                resNum.style.color = "#ffcc00";
+
+            }, 1500); 
+        }
+
+        // --- প্যানেল ড্র্যাগ (সরানোর) স্ক্রিপ্ট ---
+        const dragItem = document.getElementById("hack-menu");
+        const dragHandle = document.getElementById("drag-handle");
+
+        let active = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+
+        dragHandle.addEventListener("touchstart", dragStart, false);
+        window.addEventListener("touchend", dragEnd, false);
+        window.addEventListener("touchmove", drag, false);
+
+        dragHandle.addEventListener("mousedown", dragStart, false);
+        window.addEventListener("mouseup", dragEnd, false);
+        window.addEventListener("mousemove", drag, false);
+
+        function dragStart(e) {
+            if (e.type === "touchstart") {
+                initialX = e.touches[0].clientX - xOffset;
+                initialY = e.touches[0].clientY - yOffset;
+            } else {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+            }
+            active = true;
+        }
+
+        function dragEnd() {
+            initialX = currentX;
+            initialY = currentY;
+            active = false;
+        }
+
+        function drag(e) {
+            if (active) {
+                e.preventDefault();
+                if (e.type === "touchmove") {
+                    currentX = e.touches[0].clientX - initialX;
+                    currentY = e.touches[0].clientY - initialY;
+                } else {
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                }
+
+                xOffset = currentX;
+                yOffset = currentY;
+
+                setTranslate(currentX, currentY, dragItem);
+            }
+        }
+
+        function setTranslate(xPos, yPos, el) {
+            el.style.transform = "translate(calc(-50% + " + xPos + "px), calc(-50% + " + yPos + "px))";
+        }
+    </script>
+
+</body>
+</html>
